@@ -9,10 +9,9 @@ import { UserPlus } from 'lucide-react';
 
 interface NameFormProps {
   onAddPerson: (name: string) => void;
-  knownPeopleCount: number;
 }
 
-export default function NameForm({ onAddPerson, knownPeopleCount }: NameFormProps) {
+export default function NameForm({ onAddPerson }: NameFormProps) {
   const [name, setName] = useState('');
 
   const handleSubmit = (e: FormEvent) => {
@@ -32,7 +31,6 @@ export default function NameForm({ onAddPerson, knownPeopleCount }: NameFormProp
         </CardTitle>
         <CardDescription>
           Add a new student or employee to the recognition system.
-          There are currently {knownPeopleCount} people registered.
         </CardDescription>
       </CardHeader>
       <CardContent>

@@ -8,6 +8,7 @@ import Header from '@/components/layout/header';
 import NameForm from '@/components/attendance/name-form';
 import WebcamFeed from '@/components/attendance/webcam-feed';
 import AttendanceLog from '@/components/attendance/attendance-log';
+import KnownPeopleList from '@/components/attendance/known-people-list';
 import { useToast } from "@/hooks/use-toast"
 
 
@@ -37,7 +38,7 @@ export default function Home() {
       name,
       encoding: generateMockEncoding(), // In a real app, you'd capture images and generate this.
     };
-    setKnownPeople(prev => [...prev, newPerson]);
+    setKnownPeople(prev => [newPerson, ...prev]);
     toast({
         title: "Person Added",
         description: `${name} has been added to the system.`,
@@ -80,8 +81,8 @@ export default function Home() {
             />
             <NameForm 
               onAddPerson={handleAddPerson} 
-              knownPeopleCount={knownPeople.length} 
             />
+            <KnownPeopleList people={knownPeople} />
           </div>
 
           <div className="lg:col-span-2 flex flex-col">
