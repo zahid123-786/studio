@@ -42,7 +42,7 @@ const detectAndRecognizeFaces = ai.defineTool(
         }),
         outputSchema: z.string().nullable().describe('The name of the recognized person, or null if no match is found.'),
     },
-    async (input) => {
+    async function detectAndRecognizeFaces(input) {
         // Mock implementation for face recognition (replace with actual face_recognition logic)
         // In a real implementation, this would use the face_recognition library to:
         // 1. Decode the photoDataUri into an image.
